@@ -29,7 +29,7 @@ button { font-family: var(--sans); cursor: pointer; }
 .mono { font-family: var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .suggest { border-top: 1px solid var(--line-soft); padding-top: 12px; font-size: 14px; line-height: 1.45; }
 .actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
-.btn { border: 1px solid var(--control); background: var(--surface); color: var(--ink); border-radius: 12px; min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 500; }
+.btn { border: 1px solid var(--control); background: var(--surface); color: var(--ink); border-radius: 12px; min-width: 44px; min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 500; }
 .btn.primary { border: none; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .btn.danger { color: var(--alert); }
 .btn.wide { width: 100%; }

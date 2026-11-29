@@ -8,9 +8,9 @@
     tab: 'brief',
     thread: null,
     queue: [
-      { id: 'lease', chips: [['до завтра', 'amber'], ['чекає 2 дні', '']], title: 'Договір оренди для третього закладу', meta: 'Від юриста · 14 сторінок', amount: '3.200,00 € / міс', suggest: 'Олена перевіряє пункт 7 про індексацію, підпис лишається за тобою. Так робили з другим закладом.', to: 'Олені', person: 'Олена', task: 'Перевірити пункт 7 договору оренди' },
-      { id: 'bank', chips: [['цього тижня', '']], title: 'Відповісти банку про кредитну лінію', meta: 'Лист від банку · 2 питання', amount: '50.000,00 €', suggest: 'Ірина готує цифри за жовтень і чернетку відповіді, ти лише погоджуєш.', to: 'Ірині', person: 'Ірина', task: 'Підготувати відповідь банку' },
-      { id: 'chef', chips: [['середа', ''], ['про людину', 'accent']], title: 'Новий шеф-кухар: фінальна розмова', meta: 'Рішення про людину', amount: '', suggest: 'Таке рішення лишається за тобою. Можу знайти вільні 30 хвилин у середу.', to: null, person: null, task: null },
+      { id: 'lease', chips: [['до завтра', 'amber'], ['чекає 2 дні', '']], title: 'Договір оренди для третього закладу', meta: 'Від юриста · 14 сторінок', amount: '3.200,00 € / міс', suggest: 'Олена перевіряє пункт 7 про індексацію, підпис лишається за вами. Так робили з другим закладом.', to: 'Олені', person: 'Олена', task: 'Перевірити пункт 7 договору оренди' },
+      { id: 'bank', chips: [['цього тижня', '']], title: 'Відповісти банку про кредитну лінію', meta: 'Лист від банку · 2 питання', amount: '50.000,00 €', suggest: 'Ірина готує цифри за жовтень і чернетку відповіді, ви лише погоджуєте.', to: 'Ірині', person: 'Ірина', task: 'Підготувати відповідь банку' },
+      { id: 'chef', chips: [['середа', ''], ['про людину', 'accent']], title: 'Новий шеф-кухар: фінальна розмова', meta: 'Рішення про людину', amount: '', suggest: 'Таке рішення лишається за вами. Можу знайти вільні 30 хвилин у середу.', to: null, person: null, task: null },
     ],
     handed: [
       { id: 'ads', person: 'Марко', task: 'Звіт про рекламу за листопад', status: 'done', log: [['пт', 'Надіслано'], ['пт', 'Взято'], ['пн', 'Готово, файл у чаті']] },
@@ -60,7 +60,7 @@
         simulate(h);
       }
       render();
-      const msg = how === 'give' ? `Передано ${card.to} з інструкцією` : how === 'self' ? 'У твоєму дні · 15:00' : how === 'later' ? 'Повернеться завтра зранку' : 'Прибрано';
+      const msg = how === 'give' ? `Передано ${card.to} з інструкцією` : how === 'self' ? 'У вашому дні · 15:00' : how === 'later' ? 'Повернеться завтра зранку' : 'Прибрано';
       toast(msg, () => {
         state.queue.splice(i, 0, card);
         if (h) state.handed.splice(state.handed.indexOf(h), 1);
@@ -88,11 +88,11 @@
     const moving = state.handed.filter((h) => h.status !== 'done').length + 5;
     if (!q.length) return `
       <div class="row-between"><span class="date">Понеділок, 30 листопада</span><button class="avatar" aria-label="Профіль">АК</button></div>
-      <div class="empty"><p class="brief">Усе розібрано.</p><p class="date">Скажи, що ще висить, і я розкладу.</p></div>
+      <div class="empty"><p class="brief">Усе розібрано.</p><p class="date">Скажіть, що ще висить, і я розкладу.</p></div>
       ${micHTML()}`;
     return `
       <div class="row-between"><span class="date">Понеділок, 30 листопада</span><button class="avatar" aria-label="Профіль">АК</button></div>
-      <p class="brief">${q.length} ${q.length === 1 ? 'рішення чекає' : 'рішення чекають'} на тебе. <span>${moving} справ рухаються без тебе.</span></p>
+      <p class="brief">${q.length} ${q.length === 1 ? 'рішення чекає' : q.length < 5 ? 'рішення чекають' : 'рішень чекають'} на вас. <span>${moving} справ рухаються без вас.</span></p>
       ${micHTML()}
       <div class="row-between"><span class="label">Вирішити зараз</span><span class="date">1 з ${q.length}</span></div>
       ${cardHTML(q[0], 0)}
@@ -123,7 +123,7 @@
         <small class="date">кожен до 300 € · продукти, ремонт кавомашини, 2 пости</small>
         <button class="btn wide press" data-act="batch">Переглянути й погодити</button>
       </div>` : ''}
-      <div class="note"><b>Заступниця на 2–9 грудня:</b> Олена погоджує до 1.000,00 €. Ти бачиш кожне її рішення в журналі.</div>`;
+      <div class="note"><b>Заступниця на 2–9 грудня:</b> Олена погоджує до 1.000,00 €. Ви бачите кожне її рішення в журналі.</div>`;
   }
 
   function viewHanded() {
@@ -223,7 +223,7 @@
       case 'batchok': closeSheet(); state.batchOpen = false; render(); toast('Погоджено 4 запити · 612,40 €', () => { state.batchOpen = true; render(); }); break;
       case 'answer': {
         const h = state.handed.find((x) => x.id === state.thread);
-        h.log.push([now(), 'Ти: фіксовані 3%']); h.status = 'taken'; render();
+        h.log.push([now(), 'Ви: фіксовані 3%']); h.status = 'taken'; render();
         setTimeout(() => { h.log.push([now(), 'Готово, договір у чаті']); h.status = 'done'; render(); }, 2500);
         break;
       }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вільно — презентація</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kabinet.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<div class="stage" data-theme="light">
+
+<section class="slide dark">
+  <p class="kicker">Концепт продукту · листопад 2026</p>
+  <h1>Вільно</h1>
+  <p class="big">Помічник керівника, який забирає з дня все, що не твоє.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Проблема</p>
+  <h2>Усе тримається на одній людині</h2>
+  <div class="cols">
+    <div class="cell"><b>Все в голові</b><p>Справи живуть у пам'яті, чатах і на серветках. Частина губиться мовчки.</p></div>
+    <div class="cell"><b>Передати — довше, ніж зробити</b><p>Пояснення займає час, інструкції немає, тому керівник робить сам.</p></div>
+    <div class="cell"><b>Невідомо, де справа</b><p>Надіслано в чат не означає прочитано. Доводиться питати.</p></div>
+  </div>
+  <p class="src">Власний перегляд 2 412 відфільтрованих дописів Reddit, вересень–листопад 2026: 58 від власників і 38 від менеджерів про те, що вони — вузьке місце. Прямих запитів на готовий інструмент не знайдено: біль є, попит на софт ще треба довести.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Чому зараз</p>
+  <h2>Агенти навчились робити. Передавати людям — ще ні</h2>
+  <ul class="list">
+    <li><b>Google, OpenAI, Anthropic</b><span>Gemini Tasks, ChatGPT Dots, Claude Duet виконують справи замість людини.</span></li>
+    <li><b>Планувальники</b><span>Tiimo, Motion, Sunsama планують твій день, але справа лишається твоєю.</span></li>
+    <li><b>Системи інструкцій</b><span>Scribe, Dozuki записують, як робити. Хто і коли зробить — поза ними.</span></li>
+    <li><b>Прогалина</b><span>Серед перевірених продуктів ми не знайшли такого, що розбирає справи керівника, передає їх людям з інструкцією і показує статус без стеження.</span></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">Рішення</p>
+  <h2>Від думки до зробленого — три кроки</h2>
+  <div class="cols">
+    <div class="cell"><span class="num">1</span><b>Вивантаж</b><p>Говориш як є. Вільно чує справи, терміни й людей.</p></div>
+    <div class="cell"><span class="num">2</span><b>Виріши</b><p>Одна картка, одне рішення: сам, людині, агенту, пізніше, прибрати.</p></div>
+    <div class="cell"><span class="num">3</span><b>Передано</b><p>Людина отримує інструкцію, ти бачиш статус до «Готово».</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="cols two">
+    <div>
+      <p class="kicker">Живе демо</p>
+      <h2>Спробуй зараз</h2>
+      <ul class="list" style="max-width:820px">
+        <li><b>Віддати Олені</b><span>картка йде, тост «Передано · Скасувати»</span></li>
+        <li><b>···</b><span>шторка: сам, людині, пізніше, прибрати</span></li>
+        <li><b>Передано</b><span>статус змінюється сам; відкрий справу про договір</span></li>
+        <li><b>Погодити</b><span>4 поля, причина відмови, дрібне пакетом</span></li>
+        <li><b>Мікрофон</b><span>голос імітується, картка додається в чергу</span></li>
+      </ul>
+    </div>
+    <div class="phone-sm"><iframe src="proto.html" title="Живий прототип Вільно"></iframe></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="cols two">
+    <div>
+      <p class="kicker">Команда</p>
+      <h2>Людина нічого не встановлює</h2>
+      <p class="big" style="margin:0">Інструкція приходить у Teams або WhatsApp, лише в її зміну: навіщо, кроки, коли писати керівнику, що вважати готовим. Три кнопки: «Беру», «Готово», «Питання». Унизу чесно написано, що бачить керівник.</p>
+    </div>
+    <div class="shotbox"><iframe src="screens/teams.html" title="Повідомлення для людини в Teams"></iframe></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Довіра</p>
+  <h2>Стан справи, а не людина під мікроскопом</h2>
+  <ul class="list">
+    <li><b>Жодних оцінок людей</b><span>без рейтингів, обліку часу, скриншотів, «швидкості відповіді»</span></li>
+    <li><b>Рішення про людей — керівника</b><span>звільнення, конфлікти, зарплату ШІ не передає нікому</span></li>
+    <li><b>Журнал кожного кроку</b><span>хто, що, коли: для людей, агентів і автоматизацій</span></li>
+    <li><b>Проєктовано під право ЄС</b><span>GDPR, вимоги AI Act до систем на роботі, §87 BetrVG: юрист перевіряє тексти до пілоту</span></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">Під капотом</p>
+  <h2>Кожна дія — подія в журналі</h2>
+  <div class="flow">
+    <div><b>Голос</b><p>розшифровка, аудіо одразу видаляється</p></div><div class="arrow">→</div>
+    <div><b>Розбір</b><p>ШІ пропонує, з поясненням чому</p></div><div class="arrow">→</div>
+    <div class="hot"><b>Рішення</b><p>завжди керівника</p></div><div class="arrow">→</div>
+    <div><b>Teams / WhatsApp</b><p>лише в зміну людини</p></div><div class="arrow">→</div>
+    <div><b>Журнал подій</b><p>статус, питання, готово</p></div>
+  </div>
+  <p class="src">Стек пілоту: веб-застосунок, база подій у ЄС (Франкфурт), API WhatsApp Business. Нативний застосунок для iPhone — наступний етап.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">Перевірка</p>
+  <h2>Спершу доказ, потім застосунок</h2>
+  <ul class="list">
+    <li><b>2 тижні вручну</b><span>10 керівників надсилають голосові, ми розбираємо й пишемо інструкції</span></li>
+    <li><b>Передоплата</b><span>гіпотеза 49 € на місяць; ціль ≥ 5 із 10, закриваємо при менше ніж 2</span></li>
+    <li><b>Головна метрика</b><span>частка справ, закритих без нагадування керівника: ціль ≥ 60%</span></li>
+    <li><b>Група поза нашим колом</b><span>щоб не прийняти ввічливість друзів за попит</span></li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">План</p>
+  <h2>8 тижнів до пілоту</h2>
+  <ul class="list">
+    <li><b>Тиждень 1–2</b><span>ручний тест, номер WhatsApp Business, шаблон початку зміни</span></li>
+    <li><b>Тиждень 3–4</b><span>журнал подій, відправка й статуси, екран «Передано»</span></li>
+    <li><b>Тиждень 5–6</b><span>картка розбору, голос, інструкції з бібліотеки компанії</span></li>
+    <li><b>Тиждень 7</b><span>погодження, перевірка текстів юристом</span></li>
+    <li><b>Тиждень 8</b><span>переводимо пілотні компанії на застосунок</span></li>
+  </ul>
+  <p class="src">Нативний iPhone-застосунок (екран блокування, віджети, Siri) — після п'яти платних компаній.</p>
+</section>
+
+<section class="slide dark">
+  <p class="kicker">Запрошення</p>
+  <h1 style="font-size:84px">Станьте одним з 10 керівників пілоту</h1>
+  <p class="big">Два тижні, жодного застосунку. Ви надсилаєте голосові, ми повертаємо розібрані справи й готові інструкції для вашої команди.</p>
+</section>
+
+</div>
+<div class="ui"><i></i></div>
+<div class="hint"><span id="count"></span><button id="prev" aria-label="Попередній слайд">‹</button><button id="next" aria-label="Наступний слайд">›</button></div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

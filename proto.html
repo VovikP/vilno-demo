@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Вільно · прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kabinet.css">
+<link rel="stylesheet" href="assets/proto.css">
+</head>
+<body>
+<div class="app">
+  <main id="screen" class="screen" aria-live="polite"></main>
+  <nav class="tabs" aria-label="Розділи">
+    <button data-tab="brief">Бриф</button>
+    <button data-tab="handed">Передано</button>
+    <button data-tab="approve">Погодити <span id="badge" class="badge">2</span></button>
+  </nav>
+  <div id="toast" class="toast" role="status"><span></span><button type="button">Скасувати</button></div>
+  <div id="capture" class="capture" role="dialog" aria-label="Вивантаж голосом">
+    <div class="row-between"><button class="back" data-act="cancel" style="min-height:44px">Скасувати</button><span class="rec">0:42</span></div>
+    <span class="label">Говори як є, я розберу</span>
+    <div class="said"></div>
+    <div class="pills" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="btn primary wide press" data-act="stop" style="min-height:56px;font-size:16px">Зупинити й розібрати</button>
+    <span class="date" style="text-align:center">Прототип: голос імітується, нічого не записується</span>
+  </div>
+  <div id="scrim" class="scrim"></div>
+  <div id="sheet" class="sheet" role="dialog" aria-label="Варіанти"></div>
+</div>
+<script src="assets/proto.js"></script>
+</body>
+</html>

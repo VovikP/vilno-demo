@@ -78,7 +78,7 @@
       <div class="suggest"><b>Пропоную:</b> ${esc(c.suggest)}</div>
       <div class="actions">
         ${c.to ? `<button class="btn primary press" data-act="give">Віддати ${esc(c.to)}</button>` : `<button class="btn primary press" data-act="self">Знайти час у середу</button>`}
-        ${c.to ? `<button class="btn press" data-act="self">Сам</button>` : `<button class="btn press" data-act="later">Пізніше</button>`}
+        ${c.to ? `<button class="btn press" data-act="self">Собі</button>` : `<button class="btn press" data-act="later">Пізніше</button>`}
         <button class="btn press" data-act="more" aria-label="Інші варіанти">···</button>
       </div>
     </article>`;
@@ -194,7 +194,7 @@
       case 'more':
         sheet(`<div><div class="label">Що робимо з</div><h2 class="title" style="padding-top:4px">${esc(card.title)}</h2></div>
           <div class="opts">
-            <button class="opt" data-opt="self"><b>Зроблю сам</b><small>у вікно 15:00–16:00 з календаря</small></button>
+            <button class="opt" data-opt="self"><b>Залишу собі</b><small>у вікно 15:00–16:00 з календаря</small></button>
             ${card.to ? `<button class="opt" data-opt="give"><b>Віддати ${esc(card.to)}</b><small>з інструкцією в Teams або WhatsApp</small></button>` : ''}
             <button class="opt" data-opt="later"><b>Пізніше</b><small>завтра зранку, без нагадувань сьогодні</small></button>
           </div>

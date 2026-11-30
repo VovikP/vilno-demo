@@ -6,7 +6,7 @@ V.voice = (() => {
   function start(on) {
     if (!R || rec) return;
     const r = rec = new R(); let said = '';
-    r.lang = 'uk-UA'; r.continuous = true; r.interimResults = true;
+    r.lang = window.VL ? VL.core.voice() : 'uk-UA'; r.continuous = true; r.interimResults = true;
     r.onresult = (e) => {
       let live = ''; said = '';
       for (const x of e.results) { if (x.isFinal) said += x[0].transcript.trim() + '. '; else live += x[0].transcript; }

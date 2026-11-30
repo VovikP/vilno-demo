@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="uk" data-theme="light">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#B4D3BD">
+<meta name="theme-color" content="#0A1510">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Вільно">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Вільно</title>
+<link rel="preload" as="image" href="assets/mt/shpytsi.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css?v=6">
-<link rel="stylesheet" href="assets/proto.css?v=6">
-<link rel="stylesheet" href="assets/proto-glass.css?v=6">
-<link rel="stylesheet" href="assets/proto-glow.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kabinet.css?v=8">
+<link rel="stylesheet" href="assets/proto.css?v=8">
+<link rel="stylesheet" href="assets/proto-scene.css?v=8">
 </head>
 <body>
 <div class="app">
@@ -32,26 +32,29 @@
       <button data-tab="day"><span class="pic" data-ico="day"></span>День</button>
       <button data-tab="handed"><span class="pic" data-ico="handed"></span><span id="badge2" class="badge"></span>Передано</button>
     </nav>
-    <button class="add-tab press" data-act="capture" data-ico="mic" aria-label="Сказати, що на голові"></button>
+    <button class="mic" data-act="capture" data-ico="mic" aria-label="Сказати, що на голові"></button>
   </div>
   <div id="toast" class="toast" role="status"><span></span><button type="button">Скасувати</button></div>
   <div id="capture" class="capture" role="dialog" aria-modal="true" aria-label="Сказати, що на голові">
-    <div class="row-between"><h2 class="h1">Що на голові?</h2><button class="round press" data-act="cancel" data-ico="close" aria-label="Закрити"></button></div>
+    <div class="sh"><h2>Що на голові?</h2><button class="orb" data-act="cancel" data-ico="close" aria-label="Закрити"></button></div>
     <textarea id="captext" class="said" rows="5" maxlength="600" aria-label="Ваші справи" placeholder="Замовити серветки. Нагадати Ірині про звіт…"></textarea>
     <div class="pills"></div>
-    <div class="talk"><button class="rec press" data-act="rec" aria-label="Говорити"></button><p id="caphint" role="status"></p><button class="lnk" data-act="example">Вставити приклад</button></div>
-    <button class="btn bone wide press" data-act="stop">Розібрати</button>
-    <p class="date">Справи лишаються у вашому браузері. Звук під час диктування може обробляти сервіс браузера.</p>
+    <div class="talk"><button class="rec" data-act="rec" aria-label="Говорити"></button><p id="caphint" role="status"></p><button class="lnk" data-act="example">Вставити приклад</button></div>
+    <button class="go" data-act="stop"><span>Розібрати</span><i data-ico="arrow"></i></button>
+    <p class="note">Справи лишаються у вашому браузері. Звук під час диктування може обробляти сервіс браузера.</p>
   </div>
   <div id="scrim" class="scrim"></div>
   <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-label="Деталі"></div>
 </div>
 <script>if (window.self === window.top && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) document.getElementById('site').hidden = false;</script>
-<script src="assets/proto-data.js?v=6"></script>
-<script src="assets/proto-icons.js?v=6"></script>
-<script src="assets/proto-voice.js?v=6"></script>
-<script src="assets/proto-views.js?v=6"></script>
-<script src="assets/proto-glass.js?v=6"></script>
-<script src="assets/proto-app.js?v=6"></script>
+<script src="assets/i18n-app.js?v=8"></script>
+<script src="assets/i18n-site.js?v=8"></script>
+<script src="assets/i18n.js?v=8"></script>
+<script src="assets/proto-data.js?v=8"></script>
+<script src="assets/proto-icons.js?v=8"></script>
+<script src="assets/proto-voice.js?v=8"></script>
+<script src="assets/proto-views.js?v=8"></script>
+<script src="assets/proto-glass.js?v=8"></script>
+<script src="assets/proto-app.js?v=8"></script>
 </body>
 </html>

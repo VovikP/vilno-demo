@@ -11,8 +11,9 @@
   .in > div { min-width: 0; }
   .r, .d { opacity: 1 !important; transform: none !important; transition: none !important; }
   .photo { transform: none !important; transition: none !important; left: 0 !important; }
-  .photo::after { background: linear-gradient(0deg, rgba(8,9,11,.72), rgba(8,9,11,.3) 60%, rgba(8,9,11,.55)) !important; }
+  .photo::after { background: linear-gradient(0deg, rgba(8,18,13,.72), rgba(8,18,13,.3) 60%, rgba(8,18,13,.55)) !important; }
   .slide:has(.struck) .photo { opacity: .4; }
+  .cover .photo, .slide:has(.contact) .photo { background-position: 92% 50%; }
   .say { font-size: clamp(42px, 13vw, 76px) !important; letter-spacing: -.035em !important; line-height: 1 !important; }
   .mega { font-size: 29vw; letter-spacing: -.05em; margin-left: -.03em; order: 2; }
   .say em { display: block; }
@@ -22,7 +23,6 @@
   .fine { font-size: 16px; }
   .struck { display: grid; gap: 4px; }
   .struck li { font-size: 30px; position: relative !important; width: max-content !important; text-decoration: none; }
-  .struck li::after { transform: none !important; transition: none !important; height: 2px; }
   .terms { grid-template-columns: 1fr; gap: 28px; }
   .terms dt { font-size: 112px; letter-spacing: -.045em; }
   .terms dd { font-size: 20px; }
@@ -31,13 +31,13 @@
   .title { font-size: 40px; margin: 0; letter-spacing: -.03em; }
   .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: auto !important; }
   .ledger { font-size: 19px; }
-  .ledger td:first-child { border-top: 1px solid var(--hair); padding: 18px 0 4px; font-size: 26px; }
+  .ledger td:first-child { border: 0; padding: 18px 0 4px; font-size: 26px; }
   .ledger td:last-child { border-top: 0; padding: 0 0 18px; }
   .ui, .hint, .desk { display: none !important; }
-  .contact { min-height: 64px; padding: 0 32px; font-size: 20px; align-self: flex-start; }
+  .contact { min-height: 66px; padding: 0 32px; font-size: 20px; border-radius: 22px; align-self: flex-start; }
   .in > div[style*="display:flex"] { flex-direction: column; align-items: flex-start !important; gap: 16px !important; }
   .addr { display: none; }
-  .phone { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 32px; border-radius: 999px; background: var(--bone); color: #101114; font-size: 20px; font-weight: 600; text-decoration: none; align-self: flex-start; }
-  .phone.quiet { background: none; color: var(--bone); padding: 0; min-height: 48px; font-weight: 400; font-size: 18px; text-decoration: underline; text-underline-offset: 6px; }
+  .phone { display: inline-flex; align-items: center; min-height: 64px; padding: 0 30px; border-radius: 22px; background: linear-gradient(112deg, #FDFEFB, #D9E6DB 52%, #F3F8EF); color: #10261A; font: 600 19px/1 var(--sans); text-decoration: none; align-self: flex-start; }
+  .phone.quiet { background: none; color: var(--bone); padding: 0; min-height: 48px; font-weight: 400; font-size: 18px; text-decoration: none; }
   .trio3 { grid-template-columns: 1fr; gap: 28px; } .trio3 dt { font-size: 32px; } .trio3 dd { font-size: 19px; margin-top: 8px; }
 }

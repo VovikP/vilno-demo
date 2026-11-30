@@ -27,6 +27,7 @@ V.ico = (() => {
     doc: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
     eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
     send: '<path d="M12 19V5M6 11l6-6 6 6"/>',
+    arrow: '<path d="M5 12h13M12.500 6l6 6-6 6"/>',
     warn: '<path d="M12 4 2.500 20h19zM12 10v4.500M12 17.200h.01"/>',
   };
   return (n, s = 22) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;

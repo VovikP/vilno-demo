@@ -42,7 +42,7 @@ V.glass = (() => {
   }
   function refract() {
     const on = bends && !calm.matches;
-    [[nav, 'lg-nav'], [document.querySelector('.add-tab'), 'lg-mic']].forEach(([el, id]) => { if (on) bend(el, id); else el.style.backdropFilter = ''; });
+    [[nav, 'lg-nav']].forEach(([el, id]) => { if (on) bend(el, id); else el.style.backdropFilter = ''; });
   }
 
   let t = 0;
@@ -50,7 +50,7 @@ V.glass = (() => {
   if (calm.addEventListener) calm.addEventListener('change', refract);
   // light gathers under the finger
   document.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest && e.target.closest('nav.tabs, .add-tab, .round, .back, .btn.primary, .btn.bone, .rec'); if (!b) return;
+    const b = e.target.closest && e.target.closest('nav.tabs, .mic, .go'); if (!b) return;
     const r = b.getBoundingClientRect(); b.style.setProperty('--gx', e.clientX - r.left + 'px'); b.style.setProperty('--gy', e.clientY - r.top + 'px');
   }, { passive: true });
   refract();

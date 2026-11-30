@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css?v=3">
-<link rel="stylesheet" href="assets/deck.css?v=3">
-<link rel="stylesheet" href="assets/deck-phone.css?v=3">
+<link rel="stylesheet" href="assets/kabinet.css?v=4">
+<link rel="stylesheet" href="assets/deck.css?v=4">
+<link rel="stylesheet" href="assets/deck-phone.css?v=4">
 </head>
 <body>
 <div class="stage">
@@ -75,7 +75,7 @@
     <div class="bl r" style="width:620px;--i:2">
       <p class="note">Це клікабельний макет. Впишіть власну справу й подивіться, кому її запропоновано віддати. ШІ, голос і підключення в ньому ще не працюють.</p>
     </div>
-    <div class="device live d" style="right:90px;top:-38px"><div class="glass"><iframe src="proto.html?v=3" title="Живий прототип Вільно"></iframe></div></div>
+    <div class="device live d" style="right:90px;top:-38px"><div class="glass"><iframe src="proto.html?v=4" title="Живий прототип Вільно"></iframe></div></div>
   </div>
 </section>
 
@@ -83,8 +83,8 @@
   <div class="in trio">
     <div class="device still d" style="left:60px;top:-44px;transform:rotateY(20deg) rotateX(3deg) translateZ(-40px)"><div class="glass"><iframe src="screens/teams.html" title="Повідомлення для людини" tabindex="-1"></iframe></div></div>
     <div style="position:absolute;right:0;bottom:0;width:820px">
-      <h2 class="say r" style="font-size:108px;margin-bottom:44px;--i:1">Команді нічого встановлювати.</h2>
-      <p class="note r" style="max-width:660px;--i:3">За задумом, готова інструкція приходитиме в Teams або WhatsApp, лише в робочу зміну. Людина відповідає одним дотиком: беру, готово, питання.</p>
+      <h2 class="say r" style="font-size:108px;margin-bottom:44px;--i:1">Команда лишається у своєму чаті.</h2>
+      <p class="note r" style="max-width:660px;--i:3">За задумом, інструкція приходитиме в WhatsApp або Teams (там адміністратор додає застосунок один раз), лише в робочу зміну. Людина відповідає одним дотиком: беру, готово, питання.</p>
     </div>
   </div>
 </section>
@@ -101,13 +101,13 @@
 </section>
 
 <section class="slide">
-  <div class="photo" style="background-image:url(assets/photos/photo-1792428785990-610406a13177.jpg);left:42%;background-position:50% 50%;--veil:linear-gradient(90deg,#08090B 2%,rgba(8,9,11,.1) 62%)"></div>
+  <div class="photo" style="background-image:url(assets/photos/photo-1792428785990-610406a13177.jpg);left:42%;background-position:50% 50%;--veil:linear-gradient(90deg,#08090B 2%,rgba(8,9,11,.1) 62%),linear-gradient(0deg,#08090B 10%,rgba(8,9,11,0) 36%)"></div>
   <div class="in">
     <h2 class="say r" style="position:absolute;left:0;top:0;font-size:112px">Бачить<br>справу.<br><em>Не стежить<br>за людиною.</em></h2>
     <ul class="struck bl">
       <li class="r" style="--i:2">рейтинги людей</li><li class="r" style="--i:3">облік часу</li><li class="r" style="--i:4">скриншоти</li><li class="r" style="--i:5">розпізнавання емоцій</li>
     </ul>
-    <p class="fine br r" style="width:440px;--i:6;color:#D3CFC6">Проєктовано під GDPR, AI Act і §87 BetrVG. Юридична перевірка запланована до пілоту. Рішення про людей завжди лишається за керівником.</p>
+    <p class="fine br r" style="width:620px;--i:6;color:#D3CFC6">Проєктовано з оглядом на GDPR і AI Act. Де є Betriebsrat, статуси справ погоджують із ним (§87 BetrVG). Юридична перевірка запланована до пілоту. Рішення про людей завжди лишається за керівником.</p>
   </div>
 </section>
 
@@ -139,10 +139,10 @@
   <div class="in">
     <h2 class="title r">Додаток. Де наше місце</h2>
     <table class="ledger r" style="--i:1">
-      <tr><td>Агенти гігантів</td><td>Gemini Tasks, ChatGPT Dots, Claude Duet виконують справи замість людини.</td></tr>
-      <tr><td>Планувальники</td><td>Tiimo, Motion, Sunsama планують день, але справа лишається вашою.</td></tr>
-      <tr><td>Інструкції</td><td>Scribe, Dozuki записують, як робити. Хто й коли зробить, вирішуєте ви.</td></tr>
-      <tr><td>Вільно</td><td>Розбирає справи, передає людям з інструкцією, показує статус без стеження. Готового поєднання серед переглянутих продуктів ми поки не бачили.</td></tr>
+      <tr><td>Агенти гігантів</td><td>Gemini Tasks, ChatGPT Dots, Claude Duet працюють у фоні й питають перед важливими діями. Перші два для приватних тарифів поки не в ЄС, Duet лише у США за списком.</td></tr>
+      <tr><td>Планувальники</td><td>Tiimo і Sunsama планують день, справа лишається вашою. Motion ще й призначає завдання людям.</td></tr>
+      <tr><td>Завдання людям</td><td>Dozuki, Connecteam, Petpooja призначають роботу й показують виконання. Done-Copilot робить це у WhatsApp.</td></tr>
+      <tr><td>Вільно</td><td>Розбір справ, інструкція для людини й одні погодження для людей та агентів разом. Окремі частини вже є в інших; усіх трьох в одному продукті ми поки не бачили.</td></tr>
     </table>
   </div>
 </section>
@@ -163,6 +163,6 @@
 </div>
 <div class="ui"><i></i></div>
 <div class="hint"><span id="count"></span><button id="prev" aria-label="Попередній слайд">‹</button><button id="next" aria-label="Наступний слайд">›</button></div>
-<script src="assets/deck.js?v=3"></script>
+<script src="assets/deck.js?v=4"></script>
 </body>
 </html>

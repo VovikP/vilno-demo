@@ -115,7 +115,7 @@ V.views = (S) => {
     return `<button class="back" data-act="back">‹ Назад</button><h1 class="h1">Підключення й рецепти</h1>
       <p class="date" style="margin:0">У макеті перемикачі показують задум. Справжніх підключень тут немає.</p>
       <span class="label">Агенти: лише чернетки, далі ваше погодження</span>${V.agents.map((a) => sw('agents', a, a.can)).join('')}
-      <div class="note">Gemini Tasks, ChatGPT Dots і Claude Duet: станом на листопад 2026 відкритого доступу для сторонніх застосунків ми не знайшли. План: Вільно працює всередині ChatGPT і Claude через MCP, а ці агенти додаємо, щойно їх відкриють.</div>
+      <div class="note">Gemini Tasks, ChatGPT Dots, Claude Duet: у документації (листопад 2026) способу доручити їм справу зі стороннього застосунку ми не знайшли. Зате вони самі викликають конектори. План: зробити Вільно таким конектором через MCP. У ЄС перші два для приватних тарифів поки недоступні.</div>
       <form class="add" data-form="agent"><input id="newagent" name="n" maxlength="40" placeholder="Назва вашого агента" aria-label="Назва вашого агента" autocomplete="off"><button class="btn press">Додати</button></form>
       <span class="label">Програми: мінімум прав</span>${V.apps.map((a) => sw('apps', a, a.right)).join('')}
       <span class="label">Рецепти для ресторану</span>${V.recipes.map((r) => sw('recipes', r, r.text)).join('')}

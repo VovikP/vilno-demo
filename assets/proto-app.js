@@ -9,6 +9,7 @@
   function render(top) {
     const el = $('#screen'), keep = el.scrollTop;
     el.innerHTML = (S.sub ? W[S.sub] : W[S.tab])();
+    el.classList.toggle('two', !S.sub && S.tab === 'brief' && S.queue.length > 1);
     el.scrollTop = top ? 0 : keep;
     document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false'));
     const n = S.approvals.length + (S.batch ? 1 : 0); $('#badge').textContent = n; $('#badge').hidden = !n;
@@ -25,7 +26,8 @@
   }
   function sheet(html) { const s = $('#sheet'); s.innerHTML = '<span class="handle"></span>' + html; s.scrollTop = 0; s.classList.add('show'); s.inert = false; $('#scrim').classList.add('show'); }
   function closeSheet() { const s = $('#sheet'); s.classList.remove('show'); s.inert = true; $('#scrim').classList.remove('show'); }
-  const opt = (attr, b, small) => `<button class="opt" ${attr}><b>${b}</b>${small ? `<small>${small}</small>` : ''}</button>`;
+  const opt = (attr, b, small, ic) => `<button class="opt" ${attr}>${ic ? `<span class="face bot">${V.ico(ic, 19)}</span>` : ''}<span class="grow"><b>${b}</b>${small ? `<small>${small}</small>` : ''}</span>${V.ico('next', 18)}</button>`;
+  const top = (t, sub) => `<div class="row-between"><div class="grow"><h2 class="title">${t}</h2>${sub ? `<p class="lead">${esc(sub)}</p>` : ''}</div><button class="round press" data-act="close" aria-label="Закрити">${V.ico('close')}</button></div>`;
 
   // take the card out of the queue with an exit animation; returns a way to put it back
   function leave(card, after) {
@@ -84,25 +86,27 @@
   // ---- sheets
   function sopSheet(card, who) {
     sheetCard = card; const p = V.people[who], s = card.sop || V.sop('Доручення від керівника.', [card.title + '.'], 'щось незрозуміло', 'коротке підтвердження в чаті');
-    sheet(`<div><div class="label">Інструкція для ${who === 'Марко' ? 'Марка' : who === 'Олена' ? 'Олени' : 'Ірини'}</div><h2 class="title" style="padding-top:4px">${esc(card.task)}</h2></div>
+    sheet(`${top(`Інструкція для ${who === 'Марко' ? 'Марка' : who === 'Олена' ? 'Олени' : 'Ірини'}`, card.task)}
       <label class="fld">Навіщо<input id="s-why" value="${esc(s.why)}"></label>
       <label class="fld">Кроки, кожен з нового рядка<textarea id="s-steps" rows="${Math.max(2, s.steps.length + 1)}">${esc(s.steps.join('\n'))}</textarea></label>
       <label class="fld">Писати мені, якщо<input id="s-ask" value="${esc(s.ask)}"></label>
       <label class="fld">Готово, коли<input id="s-done" value="${esc(s.done)}"></label>
-      <p class="date" style="margin:0">${p.via} · ${p.shift}${p.on ? '' : '. До зміни не турбую'}</p>
-      <button class="btn primary wide press" data-send="${esc(who)}" style="min-height:52px">${p.on ? 'Надіслати' : 'Надіслати о 16:00'}</button>`);
+      <p class="date">${p.via} · ${p.shift}${p.on ? '' : '. До зміни не турбую'}</p>
+      <button class="btn primary wide press" data-send="${esc(who)}">${V.ico('handed', 20)}<span>${p.on ? 'Надіслати' : 'Надіслати о 16:00'}</span></button>`);
   }
-  function moreSheet(card) {
+  function whoSheet(card) {
     sheetCard = card;
-    const keep = opt('data-opt="self"', 'Залишу собі', 'у перше вільне вікно, не в перерву');
-    const rest = card.kind === 'people' ? '<p class="date" style="margin:0">Рішення про людину не передаю ні людям, ні агентам.</p>' : `
-      <span class="label">Делегувати</span><div class="opts">${Object.entries(V.people).map(([n, p]) => opt(`data-who="${n}"`, n, `${p.role} · ${p.shift}`)).join('')}</div>
-      <span class="label">Автоматизувати</span><div class="opts">${V.agents.filter((a) => a.on).map((a) => opt(`data-agent="${esc(a.id)}"`, esc(a.name), 'агент: чернетка, потім погодження')).join('')}${opt('data-opt="auto"', 'Зробити рецептом', 'якщо це повторюється')}</div>`;
-    sheet(`<div><div class="label">Що робимо з</div><h2 class="title" style="padding-top:4px">${esc(card.title)}</h2></div>
-      <span class="label">Залишити</span><div class="opts">${keep}${opt('data-opt="later"', 'Пізніше', 'завтра зранку, без нагадувань сьогодні')}</div>${rest}
-      <span class="label">Прибрати</span><button class="btn danger wide" data-opt="drop">Прибрати, з причиною</button>`);
+    sheet(top('Кому віддати?', card.title) + `<div class="opts">${Object.entries(V.people).map(([n, p]) => opt(`data-who="${n}"`, n, `${p.role} · ${p.shift}`, 'people')).join('')}</div><p class="date">Далі побачите інструкцію цілком. Без вас нічого не піде.</p>`);
   }
-  const reasons = (title, attr, list) => sheet(`<div class="label">${title}</div><div class="opts">${list.map((x) => opt(`${attr}="${esc(x)}"`, esc(x))).join('')}</div>`);
+  function autoSheet(card) {
+    sheetCard = card;
+    sheet(top('Агенту чи рецептом?', card.title) + `<div class="opts">${V.agents.filter((a) => a.on).map((a) => opt(`data-agent="${esc(a.id)}"`, esc(a.name), 'зробить чернетку, ви погодите', 'agent')).join('')}${opt('data-opt="auto"', 'Зробити рецептом', 'якщо справа повторюється', 'auto')}</div>`);
+  }
+  function helpSheet() {
+    const li = (ic, b, t) => `<li><span class="face bot">${V.ico(ic, 20)}</span><span><b>${b}</b>${t}</span></li>`;
+    sheet(top('Як це працює') + `<ol class="steps">${li('plus', 'Додайте', 'Пишіть усе, що на голові, одним текстом.')}${li('brief', 'Вирішіть', 'Велика кнопка виконує пораду. Круглі під нею дають інший варіант.')}${li('handed', 'Відпустіть', 'У «Передано» видно, де справа. У «Погодити» чекає ваше «так».')}</ol><p class="date">Це макет: люди й агенти імітовані, нічого не надсилається.</p><button class="btn primary wide press" data-act="close">Почати</button>`);
+  }
+  const reasons = (title, attr, list) => sheet(top(title) + `<div class="opts">${list.map((x) => opt(`${attr}="${esc(x)}"`, esc(x))).join('')}</div>`);
 
   // ---- capture: the visitor's own words
   const cap = $('#capture'), ta = $('#captext');
@@ -131,20 +135,25 @@
     if (d.send) { const v = (id) => $('#s-' + id).value.trim(); return give(sheetCard, d.send, V.sop(v('why'), v('steps').split('\n').map((x) => x.trim()).filter(Boolean), v('ask'), v('done') || 'підтвердження в чаті')); }
     if (d.why) return remove(sheetCard, d.why.toLowerCase());
     if (d.reason) { const a = S.approvals.find((x) => x.id === S.no); closeSheet(); if (!a) return; drop(S.approvals, a); const h = S.handed.find((x) => x.id === a.hid); if (h) { h.status = 'no'; h.log.push([now(), 'Відхилено: ' + d.reason]); } render(); return toast(`Відхилено. ${a.src === 'агент' ? 'Чернетку не надіслано' : 'Марко бачить причину'}`); }
-    if (d.opt) { const c = sheetCard; if (d.opt === 'drop') return reasons('Чому прибираємо', 'data-why', ['Уже неактуально', 'Не варте часу', 'Дублює іншу справу']); return ({ self, later, auto })[d.opt](c); }
+    if (d.opt) return auto(sheetCard);
+    if (d.front) { const c = S.queue.find((x) => x.id === d.front); if (!c || leaving) return; drop(S.queue, c); S.queue.unshift(c); return render(true); }
     if (d.ok) {
       const a = S.approvals.find((x) => x.id === d.ok), i = S.approvals.indexOf(a), area = $('#draft-' + a.id); if (area) a.draft = area.value;
       drop(S.approvals, a); const h = S.handed.find((x) => x.id === a.hid); if (h) { h.status = 'done'; h.log.push([now(), 'Ви погодили чернетку']); } render();
       return toast(`Погоджено${a.sum ? ' · ' + a.sum : ''}`, () => { S.approvals.splice(i, 0, a); if (h) { h.status = 'review'; h.log.pop(); } render(); });
     }
-    if (d.no) { S.no = d.no; const a = S.approvals.find((x) => x.id === d.no); return reasons('Чому відхиляємо', 'data-reason', a.src === 'агент' ? ['Відповім особисто', 'Не той тон', 'Неправильні дані'] : ['Забагато, тримаємо 4.000 €', 'Спершу звіт за листопад', 'Обговорімо голосом']); }
+    if (d.no) { S.no = d.no; const a = S.approvals.find((x) => x.id === d.no); return reasons('Чому відхиляєте?', 'data-reason', a.src === 'агент' ? ['Відповім особисто', 'Не той тон', 'Неправильні дані'] : ['Забагато, тримаємо 4.000 €', 'Спершу звіт за листопад', 'Обговорімо голосом']); }
     switch (d.act) {
       case 'give': sopSheet(card, card.who); break;
       case 'agent': { const a = V.agents.find((x) => x.id === card.who && x.on) || V.agents.find((x) => x.on); if (a) toAgent(card, a.id); else toast('Увімкніть агента в підключеннях'); break; }
       case 'auto': auto(card); break;
       case 'self': self(card); break;
       case 'later': later(card); break;
-      case 'more': moreSheet(card); break;
+      case 'pickwho': whoSheet(card); break;
+      case 'pickauto': autoSheet(card); break;
+      case 'pickdrop': sheetCard = card; reasons('Чому прибираємо?', 'data-why', ['Уже неактуально', 'Не варте часу', 'Дублює іншу справу']); break;
+      case 'help': helpSheet(); break;
+      case 'close': closeSheet(); break;
       case 'capture': openCapture(); break;
       case 'example': ta.value = 'Замовити подарунки команді до п’ятниці, бюджет 800 євро. Нагадати Ірині про квартальний звіт. Порівняти умови двох банків. Поговорити з кухарем про зарплату. Забрати доньку зі школи. Щопонеділка перевіряти склад'; preview(); break;
       case 'cancel': closeCapture(); break;
@@ -152,7 +161,7 @@
       case 'connect': S.from = S.tab; S.sub = 'connect'; render(true); break;
       case 'evening': S.tab = 'day'; S.sub = 'evening'; render(true); break;
       case 'back': S.sub = null; S.thread = null; render(true); break;
-      case 'batch': sheet(`<div class="label">Погодити 4 запити</div><div class="opts">${V.small.map(([a, b, c]) => `<div class="opt"><b>${a}</b><small>${b} · ${c}</small></div>`).join('')}</div><button class="btn primary wide press" data-act="batchok">Погодити всі 4 · 612,40 €</button>`); break;
+      case 'batch': sheet(top('Погодити 4 запити') + `<div class="opts">${V.small.map(([a, b, c]) => `<div class="opt"><span class="grow"><b>${a}</b><small>${b}</small></span><span class="mono">${c}</span></div>`).join('')}</div><button class="btn primary wide press" data-act="batchok">Погодити всі 4 · 612,40 €</button>`); break;
       case 'batchok': closeSheet(); S.batch = false; render(); toast('Погоджено 4 запити · 612,40 €', () => { S.batch = true; render(); }); break;
       case 'answer': case 'answer2': th.log.push([now(), d.act === 'answer' ? 'Ви: фіксовані 3%' : 'Ви: обговорімо голосом']); th.status = 'taken'; render(); step(th, 'done', 'Готово: ' + th.sop.done, 3000); break;
       case 'remind': th.log.push([now(), 'Ви нагадали']); th.status = 'sent'; render(); step(th, 'read', 'Прочитано', 2000); step(th, 'taken', 'Взято', 3500); toast('Нагадано від вашого імені'); break;
@@ -164,5 +173,15 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); closeCapture(); } });
   $('#scrim').addEventListener('click', closeSheet);
   $('#toast button').addEventListener('click', (e) => { e.stopPropagation(); $('#toast').classList.remove('show'); const f = undoFn; undoFn = null; if (f) f(); });
-  closeSheet(); closeCapture(); render(true);
+  document.querySelectorAll('[data-ico]').forEach((el) => { el.innerHTML = V.ico(el.dataset.ico); });
+  closeSheet(); closeCapture();
+  // the deck frames single screens: proto.html?s=approve | thread | capture | day | handed
+  const at = new URLSearchParams(location.search).get('s');
+  if (at === 'thread') { S.tab = 'handed'; S.thread = 'bank'; } else if (['day', 'handed', 'approve'].includes(at)) S.tab = at;
+  render(true);
+  if (at === 'capture') { openCapture(); $('[data-act=example]').click(); }
+  // a short tour once per visitor, never inside the framed demo
+  let seen = window.self !== window.top || !!at;
+  try { seen = seen || localStorage.getItem('vilno-help') === '1'; localStorage.setItem('vilno-help', '1'); } catch (e) { /* private mode: the tour simply shows again */ }
+  if (!seen) helpSheet();
 })();

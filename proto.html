@@ -4,38 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F5F7">
 <title>Вільно · прототип</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css?v=4">
-<link rel="stylesheet" href="assets/proto.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kabinet.css?v=5">
+<link rel="stylesheet" href="assets/proto.css?v=5">
 </head>
 <body>
 <div class="app">
   <div class="site" id="site" hidden><a href="./">‹ На сайт</a><a href="https://www.linkedin.com/in/volodymyr-postnov/" target="_blank" rel="noopener">Увійти в пілот</a></div>
   <main id="screen" class="screen"></main>
-  <nav class="tabs" aria-label="Розділи">
-    <button data-tab="brief">Бриф</button>
-    <button data-tab="day">День</button>
-    <button data-tab="handed">Передано <span id="badge2" class="badge"></span></button>
-    <button data-tab="approve">Погодити <span id="badge" class="badge"></span></button>
-  </nav>
+  <div class="dock">
+    <nav class="tabs" aria-label="Розділи">
+      <button data-tab="brief"><span class="pic" data-ico="brief"></span>Рішення</button>
+      <button data-tab="day"><span class="pic" data-ico="day"></span>День</button>
+      <button data-tab="handed"><span class="pic" data-ico="handed"></span><span id="badge2" class="badge"></span>Передано</button>
+      <button data-tab="approve"><span class="pic" data-ico="approve"></span><span id="badge" class="badge"></span>Погодити</button>
+    </nav>
+    <button class="add-tab press" data-act="capture" data-ico="plus" aria-label="Додати справи"></button>
+  </div>
   <div id="toast" class="toast" role="status"><span></span><button type="button">Скасувати</button></div>
-  <div id="capture" class="capture" role="dialog" aria-label="Вивантажити, що на голові">
-    <div class="row-between"><button class="back" data-act="cancel">Скасувати</button><button class="back" data-act="example">Приклад</button></div>
-    <label class="label" for="captext">Пишіть як є або диктуйте з клавіатури</label>
+  <div id="capture" class="capture" role="dialog" aria-label="Додати справи">
+    <div class="row-between"><h2 class="h1">Що на голові?</h2><button class="round press" data-act="cancel" data-ico="close" aria-label="Закрити"></button></div>
+    <label class="lead" for="captext">Пишіть усе підряд або диктуйте мікрофоном на клавіатурі. Розкладу по справах.</label>
     <textarea id="captext" class="said" rows="5" maxlength="600" placeholder="Замовити серветки. Нагадати Ірині про звіт…"></textarea>
-    <div class="pills"></div>
+    <button class="btn soft press" data-act="example">Вставити приклад</button>
+    <div class="pills" aria-label="Знайдені справи"></div>
     <span class="date" style="margin-top:auto">Макет розкладає за простими правилами, без ШІ. Текст лишається у вашому браузері й зникає, коли закриєте сторінку.</span>
-    <button class="btn primary wide press" data-act="stop" style="min-height:56px;font-size:16px">Розібрати</button>
+    <button class="btn primary wide press" data-act="stop">Розібрати</button>
   </div>
   <div id="scrim" class="scrim"></div>
   <div id="sheet" class="sheet" role="dialog" aria-label="Варіанти"></div>
 </div>
 <script>if (window.self === window.top) document.getElementById('site').hidden = false;</script>
-<script src="assets/proto-data.js?v=4"></script>
-<script src="assets/proto-views.js?v=4"></script>
-<script src="assets/proto-app.js?v=4"></script>
+<script src="assets/proto-data.js?v=5"></script>
+<script src="assets/proto-icons.js?v=5"></script>
+<script src="assets/proto-views.js?v=5"></script>
+<script src="assets/proto-app.js?v=5"></script>
 </body>
 </html>

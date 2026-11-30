@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kabinet.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <main>
@@ -36,7 +36,7 @@
   <div>
     <h1>Вільно</h1>
     <div class="lede">
-      <p class="txt">Скажіть уголос, що на голові. Вільно розкладе на рішення, передасть людям з готовою інструкцією і покаже, де кожна справа зараз.</p>
+      <p class="txt">Скажіть уголос, що на голові. Вільно розкладе на рішення, передасть людям і агентам, збереже ваш день і покаже, де кожна справа зараз.</p>
       <a class="pill" href="#demo" data-phone="proto.html">Спробувати</a>
     </div>
   </div>
@@ -52,18 +52,18 @@
   <div class="split">
     <div class="stack">
       <h2>Торкніться.</h2>
-      <p class="txt">Це клікабельний макет. Віддайте справу Олені, відкрийте «Передано» і зачекайте сім секунд: вона прочитає, візьме і поставить питання.</p>
+      <p class="txt">Це клікабельний макет. Впишіть власні справи й подивіться, що він запропонує: людині, агенту, рецептом чи у ваш день. Перед відправкою ви бачите інструкцію цілком.</p>
       <a class="line" href="proto.html">Відкрити на весь екран</a>
-      <p class="fine">Концепт. Імена, справи й суми вигадані, голос імітується, нічого не записується і не надсилається.</p>
+      <p class="fine">Імена, справи й суми вигадані. Ваш текст лишається у браузері, нікуди не надсилається і зникає, коли закриєте сторінку.</p>
     </div>
-    <div class="device"><div class="glass"><iframe src="proto.html" title="Живий прототип Вільно"></iframe></div></div>
+    <div class="device"><div class="glass"><iframe src="proto.html?v=2" title="Живий прототип Вільно"></iframe></div></div>
   </div>
 </section>
 
 <section class="scene">
   <ol class="verbs">
     <li><h2>Говорите.</h2><p class="txt">Як є, без списків і полів. Вільно чує справи, терміни й людей і робить з них картки.</p></li>
-    <li><h2>Вирішуєте.</h2><p class="txt">Одна картка, одне рішення: собі, людині, пізніше чи прибрати. Порада завжди з поясненням чому.</p></li>
+    <li><h2>Вирішуєте.</h2><p class="txt">Одна картка, одне рішення: залишити собі, віддати людині чи агенту, зробити рецептом або прибрати. Порада завжди з поясненням чому.</p></li>
     <li><h2><em>Відпускаєте.</em></h2><p class="txt">Справа закрита лише тоді, коли людина сама натиснула «Готово». До того ви бачите, де вона.</p></li>
   </ol>
 </section>
@@ -78,6 +78,15 @@
   </div>
 </section>
 
+<section class="scene">
+  <h2>Один день.<br><em>Люди, агенти, ваші програми.</em></h2>
+  <dl class="pairs">
+    <div><dt>Мій день</dt><dd>Календар лише читаємо, перерви не займаємо. Особисте бачите тільки ви. Увечері підсумок без червоного.</dd></div>
+    <div><dt>Люди й агенти</dt><dd>Один список. Людина отримує інструкцію, агент готує чернетку, останнє слово завжди за вами.</dd></div>
+    <div><dt>Ваші програми</dt><dd>Підключення з мінімумом прав і готові рецепти. Замінюємо не програми, а потребу між ними бігати.</dd></div>
+  </dl>
+</section>
+
 <section class="scene trust">
   <div class="ph" style="left:40%;background-image:url(assets/photos/photo-1792428785990-610406a13177.jpg);--veil:linear-gradient(90deg,#08090B 2%,rgba(8,9,11,.2) 62%),linear-gradient(0deg,#08090B,rgba(8,9,11,0) 30%)"></div>
   <h2>Бачить справу.<br><em>Не стежить<br>за людиною.</em></h2>
@@ -85,6 +94,15 @@
     <ul class="struck"><li>рейтинги людей</li><li>облік часу</li><li>скриншоти</li><li>розпізнавання емоцій</li></ul>
     <p class="fine" style="color:var(--bone)">Проєктовано під GDPR, AI Act і §87 BetrVG. Юридична перевірка запланована до пілоту. Рішення про людей завжди лишається за керівником.</p>
   </div>
+</section>
+
+<section class="scene" id="truth">
+  <h2>Чесно про те, <em>що це зараз.</em></h2>
+  <dl class="pairs">
+    <div><dt>Уже можна торкнутися</dt><dd>Макет з вашим текстом: розбір, інструкція, день, передача, погодження, підключення. Розкладає за простими правилами.</dd></div>
+    <div><dt>Ще не працює</dt><dd>ШІ, розпізнавання голосу, справжні підключення до календаря, Teams, WhatsApp і агентів. Люди й агенти в макеті імітовані.</dd></div>
+    <div><dt>Ще не доведено</dt><dd>Чи потрібно це вам. Для того й пілот: спершу вручну, без застосунку, з вашими справжніми справами.</dd></div>
+  </dl>
 </section>
 
 <section class="scene" id="pilot">

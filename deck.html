@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css">
-<link rel="stylesheet" href="assets/deck.css">
-<link rel="stylesheet" href="assets/deck-phone.css">
+<link rel="stylesheet" href="assets/kabinet.css?v=2">
+<link rel="stylesheet" href="assets/deck.css?v=2">
+<link rel="stylesheet" href="assets/deck-phone.css?v=2">
 </head>
 <body>
 <div class="stage">
@@ -43,7 +43,7 @@
 <section class="slide">
   <div class="in">
     <h2 class="say r" style="position:absolute;left:0;top:0;font-size:150px;max-width:1360px">Яку справу ви хотіли віддати <em>й не віддали?</em></h2>
-    <p class="note bl r" style="width:700px;--i:2">Із цього запитання починається кожна розмова пілоту. Відповідь важливіша за будь-яку презентацію.</p>
+    <p class="note bl r" style="width:700px;--i:2">Із цього запитання починатиметься кожна розмова пілоту. Відповідь важливіша за будь-яку презентацію.</p>
   </div>
 </section>
 
@@ -73,9 +73,9 @@
     <h2 class="say r" style="position:absolute;left:0;top:0;font-size:176px;letter-spacing:-7px">Торкніться.</h2>
     <a class="phone" href="proto.html">Відкрити прототип</a>
     <div class="bl r" style="width:620px;--i:2">
-      <p class="note">Це клікабельний макет. Віддайте справу Олені, відкрийте «Передано» і зачекайте сім секунд: вона прочитає, візьме і поставить питання.</p>
+      <p class="note">Це клікабельний макет. Впишіть власну справу й подивіться, кому її запропоновано віддати. ШІ, голос і підключення в ньому ще не працюють.</p>
     </div>
-    <div class="device live d" style="right:90px;top:-38px"><div class="glass"><iframe src="proto.html" title="Живий прототип Вільно"></iframe></div></div>
+    <div class="device live d" style="right:90px;top:-38px"><div class="glass"><iframe src="proto.html?v=2" title="Живий прототип Вільно"></iframe></div></div>
   </div>
 </section>
 
@@ -86,6 +86,17 @@
       <h2 class="say r" style="font-size:108px;margin-bottom:44px;--i:1">Команді нічого встановлювати.</h2>
       <p class="note r" style="max-width:660px;--i:3">За задумом, готова інструкція приходитиме в Teams або WhatsApp, лише в робочу зміну. Людина відповідає одним дотиком: беру, готово, питання.</p>
     </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="in">
+    <h2 class="say r" style="position:absolute;left:0;top:0;font-size:112px">Один день.<br><em>Люди, агенти, ваші програми.</em></h2>
+    <dl class="trio3 bl">
+      <div class="r" style="--i:2"><dt>Мій день</dt><dd>Календар лише читаємо. Перерви не займаємо. Особисте бачите тільки ви.</dd></div>
+      <div class="r" style="--i:3"><dt>Люди й агенти</dt><dd>Один список. Людина отримує інструкцію, агент готує чернетку, рішення за вами.</dd></div>
+      <div class="r" style="--i:4"><dt>Ваші програми</dt><dd>Мінімум прав і готові рецепти. Працюємо поверх того, чим ви вже користуєтесь.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -152,6 +163,6 @@
 </div>
 <div class="ui"><i></i></div>
 <div class="hint"><span id="count"></span><button id="prev" aria-label="Попередній слайд">‹</button><button id="next" aria-label="Наступний слайд">›</button></div>
-<script src="assets/deck.js"></script>
+<script src="assets/deck.js?v=2"></script>
 </body>
 </html>

@@ -87,3 +87,9 @@ footer { padding: 28px var(--gut); border-top: 1px solid var(--hair); font-size:
 .trust .fine { max-width: 22em; }
 .trust .ph { top: -14%; bottom: 14%; }
 @media (max-width: 1080px) { .trust .ph { left: 0 !important; opacity: .32; } }
+
+.pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 64px); margin: 0; }
+.pairs div { border-top: 1px solid var(--hair); padding-top: 22px; }
+.pairs dt { font-family: var(--serif); font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+.pairs dd { margin: 14px 0 0; color: var(--soft); text-wrap: pretty; }
+@media (max-width: 1080px) { .pairs { grid-template-columns: minmax(0, 1fr); } }

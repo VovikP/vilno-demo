@@ -75,3 +75,7 @@ body:hover .hint, .hint:focus-within { opacity: .8; }
 #count { color: #fff; font-size: 13px; padding: 0 10px; font-variant-numeric: tabular-nums; background: rgba(8,9,11,.55); border-radius: 22px; line-height: 44px; }
 :focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .photo { transform: none; transition: none; } .r { transform: none; } }
+.trio3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin: 0; width: 100%; }
+.trio3 div { border-top: 1px solid var(--hair); padding-top: 24px; }
+.trio3 dt { font-family: var(--serif); font-size: 46px; letter-spacing: -1px; line-height: 1.1; }
+.trio3 dd { margin: 16px 0 0; font-size: 26px; line-height: 1.4; color: #D3CFC6; }

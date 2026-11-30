@@ -8,32 +8,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/kabinet.css">
-<link rel="stylesheet" href="assets/proto.css">
+<link rel="stylesheet" href="assets/kabinet.css?v=2">
+<link rel="stylesheet" href="assets/proto.css?v=2">
 </head>
 <body>
 <div class="app">
   <div class="site" id="site" hidden><a href="./">‹ На сайт</a><a href="https://www.linkedin.com/in/volodymyr-postnov/" target="_blank" rel="noopener">Увійти в пілот</a></div>
-  <main id="screen" class="screen" aria-live="polite"></main>
+  <main id="screen" class="screen"></main>
   <nav class="tabs" aria-label="Розділи">
     <button data-tab="brief">Бриф</button>
-    <button data-tab="handed">Передано</button>
-    <button data-tab="approve">Погодити <span id="badge" class="badge">2</span></button>
+    <button data-tab="day">День</button>
+    <button data-tab="handed">Передано <span id="badge2" class="badge"></span></button>
+    <button data-tab="approve">Погодити <span id="badge" class="badge"></span></button>
   </nav>
   <div id="toast" class="toast" role="status"><span></span><button type="button">Скасувати</button></div>
-  <div id="capture" class="capture" role="dialog" aria-label="Вивантаж голосом">
-    <div class="row-between"><button class="back" data-act="cancel" style="min-height:44px">Скасувати</button><span class="rec">0:42</span></div>
-    <span class="label">Говоріть як є, я розберу</span>
-    <div class="said"></div>
-    <div class="pills" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <button class="btn primary wide press" data-act="stop" style="min-height:56px;font-size:16px">Зупинити й розібрати</button>
-    <span class="date" style="text-align:center">Прототип: голос імітується, нічого не записується</span>
+  <div id="capture" class="capture" role="dialog" aria-label="Вивантажити, що на голові">
+    <div class="row-between"><button class="back" data-act="cancel">Скасувати</button><button class="back" data-act="example">Приклад</button></div>
+    <label class="label" for="captext">Пишіть як є або диктуйте з клавіатури</label>
+    <textarea id="captext" class="said" rows="5" maxlength="600" placeholder="Замовити серветки. Нагадати Ірині про звіт…"></textarea>
+    <div class="pills"></div>
+    <span class="date" style="margin-top:auto">Макет розкладає за простими правилами, без ШІ. Текст лишається у вашому браузері й зникає, коли закриєте сторінку.</span>
+    <button class="btn primary wide press" data-act="stop" style="min-height:56px;font-size:16px">Розібрати</button>
   </div>
   <div id="scrim" class="scrim"></div>
   <div id="sheet" class="sheet" role="dialog" aria-label="Варіанти"></div>
 </div>
 <script>if (window.self === window.top) document.getElementById('site').hidden = false;</script>
-<script src="assets/proto.js"></script>
+<script src="assets/proto-data.js?v=2"></script>
+<script src="assets/proto-views.js?v=2"></script>
+<script src="assets/proto-app.js?v=2"></script>
 </body>
 </html>

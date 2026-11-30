@@ -9,7 +9,14 @@
 <meta property="og:title" content="Вільно — помічник для тих, хто вирішує">
 <meta property="og:description" content="Скажіть уголос. І відпустіть. Живе демо концепту.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://vovikp.github.io/vilno-demo/assets/photos/photo-1793524240596-cb160dc883a1.jpg">
+<meta property="og:url" content="https://vovikp.github.io/vilno-demo/">
+<meta property="og:site_name" content="Вільно">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://vovikp.github.io/vilno-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Вільно. Помічник для тих, хто вирішує">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2308090B'/><path d='M9 16l5 5 9-10' fill='none' stroke='%23F1EDE4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,14 +30,14 @@
 <header class="scene cover">
   <div class="ph" style="background-image:url(assets/photos/photo-1793524240596-cb160dc883a1.jpg);--veil:linear-gradient(0deg,rgba(8,9,11,.86),rgba(8,9,11,.1) 62%,rgba(8,9,11,.45))"></div>
   <div class="topbar">
-    <nav aria-label="Розділи"><a href="#demo">Прототип</a><a href="#pilot">Пілот</a><a href="deck.html">Презентація</a></nav>
+    <nav aria-label="Розділи"><a href="#demo" data-phone="proto.html">Прототип</a><a href="#pilot">Пілот</a><a href="deck.html">Презентація</a></nav>
     <p>Помічник для тих,<br>хто вирішує</p>
   </div>
   <div>
     <h1>Вільно</h1>
     <div class="lede">
       <p class="txt">Скажіть уголос, що на голові. Вільно розкладе на рішення, передасть людям з готовою інструкцією і покаже, де кожна справа зараз.</p>
-      <a class="pill" href="#demo">Спробувати</a>
+      <a class="pill" href="#demo" data-phone="proto.html">Спробувати</a>
     </div>
   </div>
 </header>
@@ -102,6 +109,8 @@
 </main>
 <footer><span>Вільно. Концепт продукту, 2026</span><a href="https://www.linkedin.com/in/volodymyr-postnov/" target="_blank" rel="noopener">linkedin.com/in/volodymyr-postnov</a></footer>
 <script>
+  // On phones the prototype opens full screen instead of scrolling to the framed one.
+  if (matchMedia('(max-width: 720px)').matches) document.querySelectorAll('[data-phone]').forEach((a) => { a.href = a.dataset.phone; });
   // Sections below the fold rise once when they arrive; without JS everything is simply visible.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('js');

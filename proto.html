@@ -13,6 +13,7 @@
 </head>
 <body>
 <div class="app">
+  <div class="site" id="site" hidden><a href="./">‹ На сайт</a><a href="https://www.linkedin.com/in/volodymyr-postnov/" target="_blank" rel="noopener">Увійти в пілот</a></div>
   <main id="screen" class="screen" aria-live="polite"></main>
   <nav class="tabs" aria-label="Розділи">
     <button data-tab="brief">Бриф</button>
@@ -32,6 +33,7 @@
   <div id="scrim" class="scrim"></div>
   <div id="sheet" class="sheet" role="dialog" aria-label="Варіанти"></div>
 </div>
+<script>if (window.self === window.top) document.getElementById('site').hidden = false;</script>
 <script src="assets/proto.js"></script>
 </body>
 </html>

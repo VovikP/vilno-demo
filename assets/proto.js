@@ -77,7 +77,7 @@
       <div class="meta"><span>${esc(c.meta)}</span>${c.amount ? `<span class="mono">${c.amount}</span>` : ''}</div>
       <div class="suggest"><b>Пропоную:</b> ${esc(c.suggest)}</div>
       <div class="actions">
-        ${c.to ? `<button class="btn primary press" data-act="give">Віддати ${esc(c.to)}</button>` : `<button class="btn primary press" data-act="self">Знайти час у середу</button>`}
+        ${c.to ? `<button class="btn primary press" data-act="give">Віддати ${esc(c.to)}</button>` : `<button class="btn primary press" data-act="self">Час у середу</button>`}
         ${c.to ? `<button class="btn press" data-act="self">Собі</button>` : `<button class="btn press" data-act="later">Пізніше</button>`}
         <button class="btn press" data-act="more" aria-label="Інші варіанти">···</button>
       </div>

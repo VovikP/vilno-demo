@@ -88,3 +88,16 @@ nav.tabs button[aria-current="page"] { color: var(--ink); font-weight: 600; bord
 .rec { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 14px; }
 .rec::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--alert); }
 .pill { font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; animation: cardIn 250ms var(--ease-out) both; }
+/* opened on its own: the way back to the site */
+.site { display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; padding: env(safe-area-inset-top, 0px) 20px 0; border-bottom: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.site[hidden] { display: none; }
+.site a { min-height: 48px; display: flex; align-items: center; color: var(--accent); text-decoration: none; font-weight: 500; }
+.card .actions .btn { white-space: nowrap; padding-inline: 10px; }
+.meta { align-items: baseline; } .meta .mono { white-space: nowrap; }
+@media (max-width: 400px) {
+  .screen { padding: 18px 16px 12px; gap: 12px; }
+  .card { padding: 14px; gap: 10px; }
+  .brief { font-size: 25px; } .title { font-size: 20px; }
+  .card .actions { gap: 6px; } .card .actions .btn[data-act="reject"] { white-space: normal; }
+  .meta { font-size: 12px; } .suggest { font-size: 13.5px; }
+}

@@ -134,3 +134,5 @@ details summary { cursor: pointer; min-height: 44px; display: flex; align-items:
 .avatar { width: 44px; height: 44px; flex-shrink: 0; }
 @media (max-width: 400px) { nav.tabs button { font-size: 12.5px; } .badge { padding: 1px 5px; } }
 .sheet > *, .capture > * { flex-shrink: 0; }
+.app { overflow-wrap: anywhere; }
+.btn, .badge, nav.tabs button, .mono { overflow-wrap: normal; }

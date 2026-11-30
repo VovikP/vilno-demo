@@ -4,7 +4,7 @@
   const now = () => new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
   const S = { tab: 'brief', sub: null, thread: null, filter: 'all', batch: true, stats: { auto: 0, drop: 0 }, queue: V.queue, handed: V.handed, approvals: V.approvals, day: V.day };
   const W = V.views(S), esc = V.esc, HOLD = 5000;
-  let toastTimer, undoFn, sheetCard = null;
+  let toastTimer, undoFn, sheetCard = null, leaving = false;
 
   function render(top) {
     const el = $('#screen'), keep = el.scrollTop;
@@ -30,8 +30,10 @@
   // take the card out of the queue with an exit animation; returns a way to put it back
   function leave(card, after) {
     closeSheet();
+    if (leaving || !S.queue.includes(card)) return;
+    leaving = true;
     const el = $(`[data-card="${card.id}"]`), i = S.queue.indexOf(card);
-    const done = () => { S.queue.splice(S.queue.indexOf(card), 1); after(() => { S.queue.splice(Math.min(i, S.queue.length), 0, card); }); render(); };
+    const done = () => { leaving = false; drop(S.queue, card); after(() => { S.queue.splice(Math.min(i, S.queue.length), 0, card); }); render(); };
     if (el && S.tab === 'brief' && !S.sub) { el.classList.remove('enter'); el.classList.add('exit'); setTimeout(done, 200); } else done();
   }
   const drop = (a, x) => { const i = a.indexOf(x); if (i >= 0) a.splice(i, 1); };
